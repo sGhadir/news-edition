@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* ===== This week's palette: emerald ===== */
+/* ===== This week's palette (rotates weekly) ===== */
 :root{
-  --ink:#0e2a22;
-  --accent:#e3b04b;
-  --accent-2:#1f7a4d;
-  --paper:#f3f1ea;
+  --ink:#0d2b33;        /* deep text / dark surfaces */
+  --accent:#ff7a59;     /* this week's accent */
+  --accent-2:#1f6f78;   /* secondary accent */
+  --paper:#eef3f2;      /* page background */
   --card:#ffffff;
   --muted:#6b6656;
   --line:#e4dccb;
@@ -200,59 +200,99 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   .extra .tx{padding:28px 32px}
   .close{border-radius:28px;margin-top:44px}
 }
-/* ===== This week (2026-12-11): photo-full cover with a lighter top, timeline lead visual ===== */
-.cover img{object-position:center 30%}
-.tl{position:relative;padding-right:26px;margin-top:4px}
-.tl::before{content:"";position:absolute;top:8px;bottom:8px;right:7px;width:2px;background:rgba(255,255,255,.18)}
-.step{position:relative;margin-bottom:20px}
-.step:last-child{margin-bottom:0}
-.step::before{content:"";position:absolute;right:-25px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid rgba(255,255,255,.45)}
-.step.hot::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent)}
-.step .d{font-family:var(--display);font-size:15px;color:var(--accent);display:block;line-height:1.4}
-.step p{font-size:15.5px;line-height:1.75;opacity:.92}
-.step.hot p{font-weight:700;opacity:1}
-.emo{display:flex;align-items:center;justify-content:center;font-size:56px;background:color-mix(in srgb,var(--accent-2) 16%,#fff)}
-.extra .emo{font-size:90px;background:color-mix(in srgb,#000 18%,transparent);min-height:170px}
+/* ===== This week: photo-split cover, comparison lead, emoji blocks ===== */
+.cover.split{min-height:0;display:block}
+.cover.split::after{display:none}
+.cover.split .cph{position:relative;height:min(55vh,520px);min-height:300px;overflow:hidden}
+.cover.split .cph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 45%,rgba(0,0,0,.25) 100%)}
+.cover.split .mast{position:absolute;top:0;left:0;right:0;z-index:2}
+.cover.split .cover-story{background:var(--ink);padding-top:26px;padding-bottom:30px}
+.cover.split .credit{opacity:.55}
+@media (min-width:900px){.cover.split{min-height:0}.cover.split .cph{height:min(58vh,520px)}}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp .col{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 14px}
+.cmp .col.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.cmp .yr{font-family:var(--display);font-size:44px;line-height:1.1;color:rgba(255,255,255,.7)}
+.cmp .col.on .yr{color:var(--accent)}
+.cmp .cap{font-size:13px;opacity:.75;margin-bottom:10px}
+.cmp ul{list-style:none;font-size:14.5px;line-height:1.7}
+.cmp li{margin-bottom:8px}
+.hosts{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.hosts span{flex:1;min-width:70px;text-align:center;border-radius:12px;padding:8px 4px;background:rgba(255,255,255,.08);font-size:13px}
+.hosts b{display:block;font-family:var(--display);font-size:18px}
+.hosts span.on{background:var(--accent);color:var(--ink);font-weight:700}
+.ph.emo{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent-2),var(--ink));min-height:150px}
+.feature .ph.emo{aspect-ratio:16/9}
+.ph.emo span{font-size:72px}
+.mini.row .ph.emo span{font-size:48px}
+.extra{background:linear-gradient(135deg,#1f6f78,#0d2b33)}
+.extra .lab{color:#ffc2b0}
+.extra .cr,.extra .cr a{color:#cfe5e6}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<!-- ===== COVER (photo-full) ===== -->
-<header class="cover">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Kingdom_Centre_Riyadh_2024.jpeg/1280px-Kingdom_Centre_Riyadh_2024.jpeg" alt="برج المملكة في الرياض">
-  <div class="mast">
-    <div>
-      <div class="name">موجز<span>.</span></div>
-      <div class="basmala">بسم الله الرحمن الرحيم</div>
+<!-- ===== COVER (photo-split) ===== -->
+<header class="cover split">
+  <div class="cph">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Riyadh_Skyline.jpg/1280px-Riyadh_Skyline.jpg" alt="أفق مدينة الرياض">
+    <div class="mast">
+      <div>
+        <div class="name">موجز<span>.</span></div>
+        <div class="basmala">بسم الله الرحمن الرحيم</div>
+      </div>
+      <div class="meta">الجمعة ١٨ ديسمبر ٢٠٢٦<br>٩ رجب ١٤٤٨هـ<br>العدد الأسبوعي</div>
     </div>
-    <div class="meta">الجمعة ١١ ديسمبر ٢٠٢٦<br>٢ رجب ١٤٤٨هـ<br>العدد الأسبوعي</div>
   </div>
   <div class="cover-story">
     <span class="kicker">قصة الأسبوع</span>
-    <h1>صاروخ في قلب الرياض</h1>
-    <p class="dek">مقذوف حوثي يصيب برج المملكة فجر الأربعاء ويجرح ١٣ شخصاً، والتحالف يردّ بغارات مكثّفة على صنعاء.</p>
+    <h1>العشرون الكبار على موعد مع المملكة في ٢٠٣٠</h1>
+    <p class="dek">أُعلنت الرئاسة السعودية الثانية لمجموعة العشرين في ختام قمة ميامي، لتأتي القمة في المرحلة الأخيرة من رؤية ٢٠٣٠.</p>
     <div class="scroll-hint">↓ اسحب للأسفل · ٤ دقائق قراءة</div>
-    <div class="credit">صورة: Hamza A. Durrani · CC BY-SA 4.0 · ويكيميديا</div>
+    <div class="credit">صورة: أفق الرياض · B.alotaby · CC BY-SA 4.0 · ويكيميديا</div>
   </div>
 </header>
 
-<!-- ===== LEAD VISUAL (timeline) ===== -->
+<!-- ===== LEAD VISUAL (comparison) ===== -->
 <section class="lead">
-  <h2>أسبوع التصعيد، يوماً بيوم</h2>
+  <h2>رئاستان، وعقدٌ بينهما</h2>
   <div class="lv">
-  <div class="tl rv">
-    <div class="step"><span class="d">٣ ديسمبر</span><p>شظايا اعتراض تجرح ٤ أشخاص على الأقل قرب برج التعاونية في الرياض.</p></div>
-    <div class="step"><span class="d">٥ ديسمبر</span><p>صاروخ باليستي يصيب رصيفاً عائماً في ميناء بفرسان: أضرار مادية محدودة ولا إصابات.</p></div>
-    <div class="step"><span class="d">٨ ديسمبر</span><p>الحوثيون يطالبون بإخلاء برج المملكة. مسيّرة تجرح ٤ عمال في محطة وقود بخميس مشيط، وغارة على محطة كهرباء الحفا بصنعاء يقول الحوثيون إنها قتلت ٨.</p></div>
-    <div class="step hot"><span class="d">٩ ديسمبر · نحو ١:٢٠ فجراً</span><p>مقذوف يصيب برج المملكة: ١٣ مصاباً، ٧ سعوديين و٦ مقيمين.</p></div>
-    <div class="step"><span class="d">١٠ ديسمبر</span><p>الحكومة اليمنية تعلن ١٣٣ غارة على أهداف حوثية في صنعاء خلال ٢٤ ساعة.</p></div>
+  <div class="cmp rv">
+    <div class="col">
+      <div class="yr">٢٠٢٠</div>
+      <div class="cap">الرئاسة الأولى</div>
+      <ul>
+        <li>💻 قمة عن بُعد بسبب جائحة كورونا</li>
+        <li>🇸🇦 أول دولة عربية تستضيف المجموعة</li>
+        <li>🌱 قبل منتصف الطريق إلى رؤية ٢٠٣٠</li>
+      </ul>
+    </div>
+    <div class="col on">
+      <div class="yr">٢٠٣٠</div>
+      <div class="cap">الرئاسة الثانية</div>
+      <ul>
+        <li>📣 أُعلنت في ختام قمة ميامي يوم ١٥ ديسمبر</li>
+        <li>🏁 في المرحلة الأخيرة من رؤية ٢٠٣٠</li>
+        <li>📍 المدينة والموعد لم يُعلنا بعد</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hosts rv">
+    <span><b>٢٠٢٧</b>بريطانيا</span>
+    <span><b>٢٠٢٨</b>كوريا الجنوبية</span>
+    <span><b>٢٠٢٩</b>المكسيك</span>
+    <span class="on"><b>٢٠٣٠</b>السعودية</span>
+  </div>
+  <div class="tiles rv">
+    <div class="tile"><b><span class="count" data-to="85">0</span>٪</b><span>من الناتج العالمي تمثّله دول المجموعة</span></div>
+    <div class="tile"><b><span class="count" data-to="75">0</span>٪</b><span>من التجارة العالمية</span></div>
   </div>
   </div>
   <div class="lt">
-  <p class="body rv">البرج ذو الطوابق التسعة والتسعين في حي العليا أصيب في واجهته الزجاجية بعد أن اعتُرضت صواريخ أخرى في السماء، وتحطمت واجهات متاجر قريبة. المصابون، بحسب الدفاع المدني، سبعة مواطنين وستة مقيمين من سوريا ومصر والهند واليمن وتونس وفلسطين، ولم تُعلن وفيات، بفضل الله.</p>
-  <p class="body rv">وتبنّى الحوثيون الهجوم ورفعوا شعار «حصار بحصار وتصعيد بتصعيد»، وادّعوا ضرب ميناء جدة ومحطات طاقة في جازان وفرسان دون تأكيد مستقل. ودان الهجوم كلٌّ من مصر وقطر وتركيا، وأكدت واشنطن التزاماتها الدفاعية. وأمر الأمير الوليد بن طلال، مالك البرج، ببدء الإصلاحات من الغد. المعركة انتقلت من الحدود إلى معالم المدن نفسها، فالسلامة اليوم مسؤولية الجميع: اتباع التنبيهات وتجنّب التجمّع والتصوير.</p>
-  <p class="src">المصادر: <a href="https://www.foxnews.com/world/houthis-strike-iconic-kingdom-tower-saudi-capital-injuring-13-evacuation">فوكس نيوز / رويترز</a> · <a href="https://houseofsaud.com/coalition-strikes-sanaa-after-kingdom-tower/">هاوس أوف سعود (نقلاً عن CBS وفرانس برس والجزيرة)</a></p>
+  <p class="body rv">ترأس وزير الخارجية الأمير فيصل بن فرحان وفد المملكة إلى القمة التي عُقدت في منتجع دورال قرب ميامي يومي ١٤ و١٥ ديسمبر، وشارك ولي العهد في الجلسة العامة عن بُعد، محذّراً من أن العالم يواجه «تهديدات متزايدة للنمو» تستدعي عملاً جماعياً.</p>
+  <p class="body rv">ورأت وزارة الخارجية في القرار انعكاساً لمكانة المملكة ودورها في التعاون الاقتصادي الدولي. والمملكة أكبر اقتصاد عربي والعضو العربي الوحيد في المجموعة، فاستضافتها الثانية تضع الرياض في قلب أهم طاولة اقتصادية في العالم، في العام الذي تُقاس فيه نتائج الرؤية، بحمد الله.</p>
+  <p class="src">المصادر: <a href="https://www.thenationalnews.com/news/us/2026/12/15/saudi-arabia-g20-2030/">ذا ناشونال</a> · <a href="https://newsonair.gov.in/g20-leaders-adopt-doral-declaration-on-economic-growth-and-energy-abundance/">نيوز أون إير</a></p>
   </div>
 </section>
 
@@ -264,21 +304,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  <div class="in3d">
   <div class="face front">
     <span class="hint">↻ اضغط للمزيد</span>
-    <div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Knesset_Israeli_Parliament_Building_%2841404889170%29.jpg/1280px-Knesset_Israeli_Parliament_Building_%2841404889170%29.jpg" alt="مبنى الكنيست"></div>
+    <div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/NASA%E2%80%99s_Voyager_Probe_Speeds_Through_Space_%28Artist%E2%80%99s_Concept%29_%28PIA26353%29.jpg/1280px-NASA%E2%80%99s_Voyager_Probe_Speeds_Through_Space_%28Artist%E2%80%99s_Concept%29_%28PIA26353%29.jpg" alt="تصور فني لمسبار فوياجر في الفضاء"></div>
     <div class="tx">
-      <span class="tag t-me">🌍 المنطقة</span>
-      <h4>نتنياهو خارج الحكم بعد ١٩ عاماً</h4>
-      <p>صوّت الكنيست يوم الخميس بـ٥٨ صوتاً مقابل ٥٠ لحكومة رئيس الأركان السابق غادي آيزنكوت، فصار رئيس الوزراء الخامس عشر لإسرائيل، وانتقل نتنياهو إلى المعارضة.</p>
-      <p>الحكومة الجديدة أقل تطرفاً في الشكل، لكنها لا تحمل وعداً بتغيير جوهري تجاه الفلسطينيين.</p>
-      <div class="cr">صورة: Gary Todd · CC0 · ويكيميديا</div>
+      <span class="tag t-sci">🔬 علوم</span>
+      <h4>فوياجر ١ يعود إلى الكلام بعد ٢٤ يوماً من الصمت</h4>
+      <p>توقف أبعد جسم صنعه الإنسان عن إرسال بياناته في ١٤ نوفمبر، ثم عاد في ٨ ديسمبر يبعث بياناته الهندسية من مسافة يوم ضوئي كامل، نحو ٢٦ مليار كيلومتر.</p>
+      <p>مفتاح الإصلاح لم يكن تقنية جديدة، بل وثائق عطل مشابه وقع عام ١٩٨١.</p>
+      <div class="cr">صورة: تصور فني · NASA/JPL-Caltech · ملكية عامة · ويكيميديا</div>
     </div>
   </div>
   <div class="face back">
     <h5>ما وراء الخبر</h5>
-    <p>مرّت الحكومة بفضل دعم القائمة الموحدة (راعم) وامتناع نواب القائمة المشتركة الأحد عشر. وحلّ يائير غولان محل إيتمار بن غفير في وزارة الأمن القومي، ويتولى ليبرمان الدفاع ولابيد الخارجية.</p>
-    <p class="ctx">آيزنكوت وصف حل الدولتين بأنه «خطأ»، وقال إن جبهات الحرب ما زالت مفتوحة مع حماس وإيران. وفي غزة تجاوز عدد الشهداء ٧٤٬٨٠٠ وفق وزارة الصحة هناك، والغارات مستمرة رغم وقف إطلاق النار.</p>
-    <p>رحيل أكثر حكومات إسرائيل تشدداً قد يخفّف بعض الممارسات، لكن الثوابت الإسرائيلية تجاه الأرض والدولة الفلسطينية باقية.</p>
-    <div class="links"><a href="https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm">الجزيرة ←</a> · <a href="https://brusselssignal.eu/2026/12/eisenkot-forms-minority-government-poised-to-end-netanyahu-era/">بروكسل سيغنال ←</a></div>
+    <p>اختلّت إعدادات في حاسوب تجميع البيانات على المسبار فتوقف الإرسال، مع بقاء الإشارة الحاملة وحدها. راجع الفريق سجلات انقطاعَي ١٩٨١ و٢٠٢٣، فوجد في الأولى السبب نفسه وطريقة علاجه، فأعاد ضبط الحاسوب. قال مدير المهمة كريم بدرالدين إن وثائق ١٩٨١ «أعطتنا فرضية لما حدث وإجراءً لإصلاحه».</p>
+    <p class="ctx">كل أمر يحتاج يوماً كاملاً ليصل، ويوماً آخر ليعود الرد. البيانات العلمية لم تعد بعد، ويُبقي الفريق المسبار عمداً في وضع لا يرسلها حتى يطمئن على سلامته، وسبب الخلل ما زال قيد البحث.</p>
+    <div class="links"><a href="https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/">ناسا ←</a> · <a href="https://localnews8.com/cnn-other/2026/12/11/voyager-1-is-sending-data-again-but-its-troubles-are-not-over/">CNN ←</a></div>
     <span class="hint">↻ رجوع</span>
   </div>
  </div>
@@ -288,21 +327,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  <div class="in3d">
   <div class="face front">
     <span class="hint">↻ اضغط للمزيد</span>
-    <div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Nancy_Grace_Roman_Space_Telescope_%282020-35-4665%29.png/1280px-Nancy_Grace_Roman_Space_Telescope_%282020-35-4665%29.png" alt="تصور لتلسكوب نانسي غريس رومان"></div>
+    <div class="ph emo"><span>🦠</span></div>
     <div class="tx">
-      <span class="tag t-sci">🔭 علوم</span>
-      <h4>٣٠٠ مليون نجم في صورة واحدة</h4>
-      <p>كشفت ناسا يوم ٧ ديسمبر أولى صور تلسكوب «نانسي غريس رومان»، ومنها فسيفساء لقلب مجرتنا درب التبانة تضم نحو ٣٠٠ مليون نجم، وأكبرها يتجاوز ١٠ مليارات بكسل.</p>
-      <p>تلسكوب يرى في ساعات ما كان يحتاج شهراً كاملاً.</p>
-      <div class="cr">صورة: NASA · ملكية عامة · ويكيميديا</div>
+      <span class="tag t-wd">🌎 العالم · صحة</span>
+      <h4>إيبولا الكونغو: أسرع تفشٍّ في التاريخ</h4>
+      <p>تجاوزت الإصابات المؤكدة في شرق الكونغو الديمقراطية ١٣ ألف إصابة خلال سبعة أشهر، توفي قرابة نصف أصحابها، بحسب وزارة الصحة الكونغولية في ١١ ديسمبر.</p>
+      <p>السلالة هذه المرة «بونديبوغيو» النادرة، ولا لقاح ولا علاج معتمداً لها حتى الآن.</p>
     </div>
   </div>
   <div class="face back">
     <h5>ما وراء الخبر</h5>
-    <p>صوّر رومان سديم القاعدة في ٩ ساعات، وكانت التلسكوبات السابقة تحتاج إلى أكثر من شهر، وصوّر مجرة «فورناكس أ» على بعد نحو ٦٥ مليون سنة ضوئية في إطار واحد. ويرسل إلى الأرض ١٫٤ تيرابايت من البيانات يومياً.</p>
-    <p class="ctx">أُطلق التلسكوب في ٣٠ أغسطس، وتبدأ مهمته العلمية الكاملة مطلع يناير ٢٠٢٧ لدراسة الطاقة المظلمة والمادة المظلمة ورصد آلاف الكواكب حول نجوم أخرى.</p>
-    <p>كل صورة منها تذكير بسعة هذا الكون، وبصغر ما نختلف عليه أمامه.</p>
-    <div class="links"><a href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/">ناسا ←</a> · <a href="https://www.stsci.edu/roman/news-and-events/roman-first-images">معرض الصور ←</a></div>
+    <p>بدأ التفشي في مايو بإقليم إيتوري وامتد إلى ٨ من أقاليم البلاد الـ٢٦، وتتسارع الإصابات اليوم في شمال كيفو وإيتوري. وهو الأشد فتكاً بين ١٧ تفشياً عرفتها الكونغو، وفي طريقه لتجاوز وفيات تفشي غرب أفريقيا (٢٠١٤–٢٠١٦) البالغة نحو ١١ ألفاً.</p>
+    <p class="ctx">القتال أكبر العوائق: عزل سبع مناطق صحية نحو أسبوعين فتعذّر تتبّع ألف مخالط، وحذّر المدير العام لمنظمة الصحة العالمية من أن الهجمات على العاملين الصحيين «تسرّع العدوى».</p>
+    <p>وفي قمة ميامي أُعلن عن تعهدات تجاوزت ٢٫٥ مليار دولار لمكافحة التفشي.</p>
+    <div class="links"><a href="https://www.aljazeera.com/news/2026/12/11/dr-congo-ebola-cases-top-13000-as-insecurity-plagues-affected-areas">الجزيرة ←</a> · <a href="https://www.cp24.com/news/world/2026/12/11/ebola-outbreak-in-congo-tops-13000-confirmed-cases/">AP ←</a></div>
     <span class="hint">↻ رجوع</span>
   </div>
  </div>
@@ -317,18 +355,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <div class="in3d">
     <div class="face front">
       <span class="hint">↻</span>
-      <div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Palace_of_Nations_Geneva_20102014_02.jpg/960px-Palace_of_Nations_Geneva_20102014_02.jpg" alt="قصر الأمم في جنيف"></div>
+      <div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/At-Turaif_District_in_ad-Dir%27iyah_%2812%29.jpg/960px-At-Turaif_District_in_ad-Dir%27iyah_%2812%29.jpg" alt="حي الطريف في الدرعية"></div>
       <div class="tx">
-        <span class="tag t-wd">🌎 العالم</span>
-        <h4>الأمم المتحدة تطلب ٣٧ مليار دولار لعام ٢٠٢٧</h4>
-        <p>لإغاثة ١٤٨ مليون إنسان.</p>
-        <div class="cr">صورة: Vassil · CC0 · ويكيميديا</div>
+        <span class="tag t-sa">🇸🇦 السعودية</span>
+        <h4>أول عملة من الذهب البنفسجي في العالم</h4>
+        <p>ولي العهد يتسلّم النسخة الأولى.</p>
+        <div class="cr">صورة: الطريف · Radosław Botev · CC BY 3.0 PL · ويكيميديا</div>
       </div>
     </div>
     <div class="face back">
       <h5>التفاصيل</h5>
-      <p>أُطلق النداء في ٧ ديسمبر، وأكبر بنوده الأراضي الفلسطينية (٤٫٦ مليار) ثم السودان (٣٫٣ مليار). نداء ٢٠٢٦ لم يُموَّل إلا بنسبة ٤٥٪، فبقي ٣١ مليون محتاج دون مساعدة.</p>
-      <div class="links"><a href="https://www.euronews.com/2026/12/07/un-appeals-for-34-billion-for-humanitarian-aid-in-2027-up-3-billion-from-2026">يورونيوز ←</a></div>
+      <p>قدّمها محافظ البنك المركزي أيمن السياري في ١٧ ديسمبر، احتفاءً بمرور ٣٠٠ عام على تأسيس الدولة السعودية الأولى. تُصدر بكميات محدودة لندرة المعدن وصعوبة صنعه، ومعها جنيه من الذهب الأصفر وورقة نقدية من فئة ٣٠٠ ريال. لونها مستوحى من الخزامى، ونُقش عليها «ضُرب في الدرعية».</p>
+      <div class="links"><a href="https://www.arabnews.com/saudi-arabia/saudi-crown-prince-receives-worlds-first-purple-gold-coin-3016837">عرب نيوز ←</a></div>
     </div>
    </div>
   </article>
@@ -337,18 +375,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <div class="in3d">
     <div class="face front">
       <span class="hint">↻</span>
-      <div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Soap_bubbles%2C_Prague%2C_20190816_1848_5458.jpg/960px-Soap_bubbles%2C_Prague%2C_20190816_1848_5458.jpg" alt="فقاعات صابون"></div>
+      <div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Flooded_tents_of_displaced_Palestinians_due_to_heavy_rain_in_Deir_el-Balah%2C_Gaza_Strip.jpg/960px-Flooded_tents_of_displaced_Palestinians_due_to_heavy_rain_in_Deir_el-Balah%2C_Gaza_Strip.jpg" alt="خيام غارقة في دير البلح"></div>
       <div class="tx">
-        <span class="tag t-sci">🔬 علوم</span>
-        <h4>فقاعة تعيش أياماً</h4>
-        <p>اهتزاز خفيف يمنعها من الانفجار.</p>
-        <div class="cr">صورة: Jakub Hałun · CC BY-SA 4.0 · ويكيميديا</div>
+        <span class="tag t-mw">🕌 العالم الإسلامي</span>
+        <h4>شتاء غزة يختبر الحكومة الإسرائيلية الجديدة</h4>
+        <p>هيومن رايتس ووتش تطالب بإدخال المساعدات دون عوائق.</p>
+        <p class="dua">اللهم آوِ إخواننا في غزة، وادفع عنهم البرد والجوع.</p>
+        <div class="cr">صورة: Ashraf Amra · CC BY-SA 3.0 IGO · ويكيميديا</div>
       </div>
     </div>
     <div class="face back">
       <h5>التفاصيل</h5>
-      <p>اكتشف مهندسون بالمصادفة أن هزّ السطح الذي تستقر عليه الفقاعة يضخّ السائل إلى غشائها فيعوّض ما يتسرّب منه، فبقيت سليمة أياماً. جُرّب ذلك على الماء والغليسرين وزيت السيليكون، ونُشر في مجلة PNAS.</p>
-      <div class="links"><a href="https://www.science.org/content/article/good-shake-makes-bubbles-unpoppable-engineers-discover">ساينس ←</a></div>
+      <p>في ١٥ ديسمبر دعت المنظمة حكومة آيزنكوت إلى إدخال المساعدات فوراً وبكميات كبيرة. وبين ٢ و٧ ديسمبر أبلغ ٥١٠ مواقع نزوح عن تضرر خيامها أو تدميرها بفعل العواصف، وفق أوتشا. وتقول وزارة الصحة في غزة إن ١٬٧٨٣ شخصاً قُتلوا منذ وقف إطلاق النار حتى ١٤ ديسمبر.</p>
+      <div class="links"><a href="https://arabic.euronews.com/2026/12/15/rights-watch-urges-eisenkots-government-allow-unrestricted-humanitarian-aid-gaza">يورونيوز ←</a> · <a href="https://www.ochaopt.org/content/humanitarian-situation-report-10-december-2026">أوتشا ←</a></div>
     </div>
    </div>
   </article>
@@ -356,39 +395,38 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <article class="mini flip rv row" tabindex="0" role="button">
    <div class="in3d">
     <div class="face front">
-      <div class="ph emo">🕊️</div>
+      <div class="ph emo"><span>💬</span></div>
       <div class="tx">
-        <span class="tag t-mw">🕌 العالم الإسلامي</span>
-        <h4>مسيّرة تقتل ٢٣ مدنياً في غرب كردفان</h4>
-        <p>بينهم ٥ أطفال و٥ نساء عائدون من مناسبة اجتماعية. <span style="color:var(--accent-2)">↻</span></p>
-        <p class="dua">اللهم احقن دماء أهل السودان، وارحم موتاهم، واجمع كلمتهم على الحق.</p>
+        <span class="tag t-wd">🌎 تقنية</span>
+        <h4>بريطانيا تُلزم ميتا بإبقاء منافسيها على واتساب</h4>
+        <p>قرار مؤقت لحماية مساعدات الذكاء الاصطناعي المنافسة. <span style="color:var(--accent-2)">↻</span></p>
       </div>
     </div>
     <div class="face back">
       <h5>التفاصيل</h5>
-      <p>وقع الهجوم مساء ٤ ديسمبر بحسب مجموعة «محامو الطوارئ» السودانية. وأكد مكتب الأمم المتحدة للشؤون الإنسانية في ٨ ديسمبر أن ضربات بمسيّرات في الولاية قتلت وجرحت العشرات، دون تحديد الفاعل. خطة الإغاثة للسودان لعام ٢٠٢٦ لم تتلقَّ إلا نصف ما تحتاجه تقريباً.</p>
-      <div class="links"><a href="https://www.newarab.com/news/drone-strike-kills-23-sudans-west-kordofan-rights-group">العربي الجديد ←</a> · <a href="https://aa.com.tr/en/middle-east/drone-strikes-kill-wound-dozens-of-civilians-in-sudans-west-kordofan-un-says/4151745">الأناضول ←</a></div>
+      <p>في ١٤ ديسمبر، بعد خمسة أيام من فتح تحقيق، ألزمت هيئة المنافسة البريطانية ميتا بالسماح لمساعدات الذكاء الاصطناعي المنافسة بمراسلة مستخدمي واتساب في بريطانيا بشروط ٨ ديسمبر نفسها. وتحقق الهيئة في تفضيل ميتا لأدواتها الخاصة، بينما تقول ميتا إن واتساب ليس قناة توزيع رئيسية لهذه البرامج.</p>
+      <div class="links"><a href="https://www.verdict.co.uk/cma-meta-ai-agents-whatsapp/">فيرديكت ←</a> · <a href="https://www.timeslive.co.za/news/sci-tech/2026-12-15-british-competition-watchdog-orders-meta-to-allow-rival-ai-agents-to-operate-on-whatsapp/">رويترز ←</a></div>
     </div>
    </div>
   </article>
 </div>
 
-<!-- ===== EXTRA (good news) ===== -->
+<!-- ===== EXTRA (number) ===== -->
 <section class="extra rv">
-  <div class="ph emo">🎬</div>
+  <div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Kingdom_Centre_Riyadh_2024.jpeg/1280px-Kingdom_Centre_Riyadh_2024.jpeg" alt="برج المملكة في الرياض"></div>
   <div class="tx">
-    <div class="lab">🌱 خبر يسرّ</div>
-    <div class="n">مليار ريال</div>
-    <p>تجاوزت إيرادات شباك التذاكر السعودي هذا العام مليار ريال لأول مرة منذ عودة السينما في ٢٠١٨، قبل نهاية العام بنحو ثلاثة أسابيع، بحمد الله. الأفلام السعودية وحدها جمعت أكثر من ١٠٠ مليون ريال، وتعمل اليوم <span class="count" data-to="647">0</span> شاشة في ٧٠ صالة و٢٠ مدينة.</p>
-    <div class="cr">المصدر: <a href="https://english.aawsat.com/node/5350327">الشرق الأوسط</a> · هيئة الأفلام</div>
+    <div class="lab">🔢 رقم الأسبوع</div>
+    <div class="n">٢٫٨٪</div>
+    <p>نمو الأنشطة غير النفطية في الربع الثالث من ٢٠٢٦ مقارنة بالفترة نفسها من العام الماضي، كما نوّه مجلس الوزراء في جلسته يوم ١٥ ديسمبر، مع استمرار نمو استثمارات القطاع الخاص وتوسّع قطاع الخدمات اللوجستية.</p>
+    <div class="cr">المصدر: <a href="https://www.al-madina.com/ampArticle/1017311">المدينة / واس</a> · صورة: Hamza A. Durrani · CC BY-SA 4.0 · ويكيميديا</div>
   </div>
 </section>
 
 <!-- ===== CLOSING ===== -->
 <footer class="close">
   <div class="orn">✦ ۞ ✦</div>
-  <p class="v">﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا ۖ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ أَمَلًا﴾</p>
-  <p class="ref">الكهف: ٤٦</p>
+  <p class="v">﴿فَمَن زُحْزِحَ عَنِ النَّارِ وَأُدْخِلَ الْجَنَّةَ فَقَدْ فَازَ ۗ وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعُ الْغُرُورِ﴾</p>
+  <p class="ref">آل عمران: ١٨٥</p>
   <p class="bye">نلقاكم الجمعة القادمة بإذن الله</p>
 </footer>
 
